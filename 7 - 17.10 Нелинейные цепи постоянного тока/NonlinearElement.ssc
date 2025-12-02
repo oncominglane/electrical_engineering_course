@@ -1,0 +1,27 @@
+component NonlinearElement
+    % Universal nonlinear element: I = k1*U + k2*U^2
+
+    nodes
+        p = foundation.electrical.electrical; % plus
+        n = foundation.electrical.electrical; % minus
+    end
+
+    parameters
+        k1 = {0.00, 'A/V'};   % linear coef
+        k2 = {0.25, 'A/V^2'}; % quadratic coef
+    end
+
+    variables
+        v = {0, 'V'}; % voltage
+        i = {0, 'A'}; % current
+    end
+
+    branches
+        i : p.i -> n.i;
+    end
+
+    equations
+        v == p.v - n.v;
+        i == k1*v + k2*v^2;
+    end
+end
